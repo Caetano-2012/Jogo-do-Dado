@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo do Dado</title>
+</head>
+<body>
+    <h1>Jogo do Dado 🎲</h1>
+    <p id="mensagem">Clique no botão para jogar o dado!</p>
+    <button id="botao" onclick="jogarDado()">Jogar</button>
+    <script>
+        function jogarDado() {
+            let pontos = Math.floor(Math.random() * 6) +1;
+            let botao = document.getElementById("botao");
+
+            if(pontos < 4) {
+                botao.disabled = true;
+                document.getElementById("mensagem").innerText = `Você conseguiu ${pontos} pontos. GAME OVER`;                
+            }
+            else {
+                document.getElementById("mensagem").innerText = `Você conseguiu ${pontos} pontos. Você venceu!`
+            }
+        }
+    </script>
+</body>
+</html>
